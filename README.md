@@ -1,304 +1,134 @@
+# Hrithik Jadhav — Interactive Windows-Style Portfolio
 
-# 🖥️ Hrithik Jadhav — Interactive Windows‑Style Portfolio
+A React portfolio presented as a Windows XP-inspired desktop. Visitors pass through a lightweight login and boot sequence, then explore projects, experience, skills, research, resume, and contact content through desktop shortcuts, movable windows, and a taskbar.
 
-<p align="center">
-An interactive desktop‑inspired portfolio built with React.<br/>
-Instead of a scrolling website, visitors explore a desktop environment with draggable windows, icons, and a taskbar.
-</p>
+> **Status:** Implemented frontend portfolio with responsive desktop, tablet, and mobile layouts. The repository includes lint, type-check, and production-build scripts, but no automated tests or checked-in deployment workflow.
 
-<p align="center">
-<a href="https://hrithikjadhav.com"><img src="https://img.shields.io/badge/Live-Portfolio-blue?style=for-the-badge"></a>
-<img src="https://img.shields.io/badge/React-Frontend-61dafb?style=for-the-badge&logo=react">
-<img src="https://img.shields.io/badge/Vite-Build-646cff?style=for-the-badge&logo=vite">
-<img src="https://img.shields.io/badge/TailwindCSS-Styling-38bdf8?style=for-the-badge&logo=tailwindcss">
-<img src="https://img.shields.io/badge/Cloudflare-Deployment-f38020?style=for-the-badge&logo=cloudflare">
-</p>
+## Preview
 
----
+| Desktop workspace | Recruiter dashboard |
+| --- | --- |
+| ![Windows-style portfolio desktop](screenshots/Desktop.png) | ![Recruiter dashboard window](screenshots/Dashboard.png) |
 
-# 🌐 Live Website
+<details>
+<summary>Explore more screens</summary>
 
-**Portfolio:**  
-👉 https://hrithikjadhav.com
+| Login | Projects |
+| --- | --- |
+| ![Portfolio login screen](screenshots/LoginScreen.png) | ![Projects window](screenshots/Projects.png) |
 
----
+| Skills | Research |
+| --- | --- |
+| ![Skills window](screenshots/Skills.png) | ![Research window](screenshots/Research.png) |
 
-# 🎥 Portfolio Demo
+</details>
 
-<p align="center">
-<img src="./screenshots/Demo.gif" width="900">
-</p>
+These committed screenshots document a captured revision and were not regenerated during this README update.
 
---- 
+## Implemented Experience
 
-# 📸 Portfolio Preview
+- Windows-style login, boot, desktop, taskbar, and logoff flow
+- Open, focus, drag, minimize, maximize, restore, and close window controls
+- Separate desktop, tablet, and mobile layouts with a stacked recruiter preset
+- About, dashboard, experience, projects, skills, research, resume, and contact surfaces
+- A shortcut-based portfolio assistant that opens the most relevant window; it is not an AI chatbot
+- Background-audio playback, mute, volume, track state, and a movable music widget
+- Session-scoped login state plus locally persisted audio preferences
+- Lazy-loaded portfolio windows to keep the initial component boundary small
 
-## Boot & Login Experience
+## Architecture
 
-<table>
-<tr>
-<td align="center">
-<img src="./screenshots/BootingScreen.png" width="450"><br>
-<b>Boot Screen</b>
-</td>
-
-<td align="center">
-<img src="./screenshots/LoginScreen.png" width="450"><br>
-<b>Login Screen</b>
-</td>
-</tr>
-</table>
-
-The portfolio begins with a **Windows-style boot and login experience**, creating a nostalgic and engaging first impression.
-
----
-
-## Desktop Interface
-
-<p align="center">
-<img src="./screenshots/Desktop.png" width="900">
-</p>
-
-The main interface behaves like a **desktop operating system**, allowing users to open multiple windows simultaneously.
-
-Features include:
-
-• Desktop icons  
-• Taskbar navigation  
-• Window management  
-
----
-
-## Portfolio Windows
-
-<table>
-<tr>
-<td align="center">
-<img src="./screenshots/AboutMe.png" width="420"><br>
-<b>About Window</b>
-</td>
-
-<td align="center">
-<img src="./screenshots/Projects.png" width="420"><br>
-<b>Projects Window</b>
-</td>
-</tr>
-
-<tr>
-<td align="center">
-<img src="./screenshots/Skills.png" width="420"><br>
-<b>Skills Window</b>
-</td>
-
-<td align="center">
-<img src="./screenshots/Research.png" width="420"><br>
-<b>Research Window</b>
-</td>
-</tr>
-
-<tr>
-<td align="center">
-<img src="./screenshots/Contact.png" width="420"><br>
-<b>Contact Window</b>
-</td>
-
-<td align="center">
-<img src="./screenshots/Dashboard.png" width="420"><br>
-<b>Dashboard View</b>
-</td>
-</tr>
-</table>
-
-Each section of the portfolio opens as a desktop application window, allowing visitors to explore projects, experience, research, and skills interactively.
-
----
-
-# 🚀 Key Features
-
-## 🖥 Desktop‑Style Interface
-
-Instead of a static portfolio page, the UI mimics a **desktop operating system**.
-
-Features include:
-
-• Clickable desktop icons  
-• Draggable application windows  
-• Window minimize / maximize / close  
-• Taskbar showing active windows  
-• Multi‑window management  
-
----
-
-## 📂 Portfolio Applications
-
-Each portfolio section opens as a **desktop application window**.
-
-| Section | Description |
-|------|------|
-| 👤 About | Background and education |
-| 💼 Experience | Professional and project experience |
-| 📁 Projects | Software & AI/ML projects |
-| 🧠 Research | Research work and investigations |
-| 🛠 Skills | Technical skills |
-| 📄 Resume | Downloadable CV |
-| 📧 Contact | Ways to connect |
-
----
-
-# 🧠 Engineering Concepts Demonstrated
-
-This project highlights several frontend engineering ideas.
-
-### Window Management System
-
-A custom system controls:
-
-• Window state  
-• Z‑index ordering  
-• Focused window tracking  
-• Active taskbar applications  
-
----
-
-### Component Architecture
-
+```mermaid
+flowchart TD
+  App["App.jsx\nsession and boot flow"] --> Login["LoginScreen"]
+  App --> Boot["BootScreen / LogoffScreen"]
+  App --> Desktop["Desktop.jsx\nwindow and responsive state"]
+  Desktop --> Taskbar["Taskbar and shortcuts"]
+  Desktop --> Manager["Window shell\nfocus, drag, min/max, close"]
+  Manager --> Content["Lazy-loaded portfolio windows"]
+  Desktop --> Assistant["Shortcut assistant"]
+  Assistant --> Manager
+  Assets["Bundled files + configurable\nremote asset host"] --> Desktop
+  Assets --> Content
 ```
 
-Desktop
- ├── Icon Manager
- ├── Window Manager
- │     ├── AboutWindow
- │     ├── ProjectsWindow
- │     ├── SkillsWindow
- │     ├── ResearchWindow
- │     └── ExperienceWindow
- └── Taskbar
+`Desktop.jsx` owns open-window state, active-window focus, layout presets, responsive mode, audio preferences, and the assistant shortcuts. Each content surface is loaded from `src/components/windows/` into the shared `Window.jsx` shell.
 
-```
+## Tech Stack
 
----
+| Area | Technology |
+| --- | --- |
+| UI | React 18, JavaScript/JSX, CSS Modules, Tailwind utility classes |
+| Build | Vite 5 |
+| Icons | Fluent UI React Icons, Lucide React |
+| Quality | ESLint, TypeScript checking for JavaScript modules |
 
-# 🏗 Tech Stack
+`@supabase/supabase-js` is listed in `package.json`, but the current application source does not use a Supabase backend.
 
-| Technology | Purpose |
-|---|---|
-| React | Component based UI |
-| Vite | Development & build tool |
-| Tailwind CSS | Styling |
-| Lucide React | Icon library |
-| JavaScript (ES6+) | Application logic |
-| Cloudflare Pages | Hosting & deployment |
+## Run Locally
 
----
-
-# 📂 Project Structure
-
-```
-
-src
-├── assets
-│   ├── icons
-│   ├── wallpaper
-│
-├── components
-│   ├── Desktop.jsx
-│   ├── Taskbar.jsx
-│   ├── Window.jsx
-│
-│   ├── windows
-│   │   ├── AboutWindow.jsx
-│   │   ├── ProjectsWindow.jsx
-│   │   ├── SkillsWindow.jsx
-│   │   ├── ResearchWindow.jsx
-│   │   ├── ExperienceWindow.jsx
-│   │   ├── CertificationsWindow.jsx
-│   │   ├── ResumeWindow.jsx
-│   │   ├── ContactWindow.jsx
-│
-├── App.jsx
-├── main.jsx
-
-```
-
----
-
-# ⚙️ Running the Project Locally
-
-Clone the repository
-
-```
+```powershell
 git clone https://github.com/Hrithik028/Hrithik-interactive-portfolio.git
-```
-
-Navigate into the folder
-
-```
 cd Hrithik-interactive-portfolio
-```
-
-Install dependencies
-
-```
-npm install
-```
-
-Run development server
-
-```
+npm ci
 npm run dev
 ```
 
-Open browser
+Vite normally serves the app at `http://localhost:5173`.
 
-```
-http://localhost:5173
-```
+### Hosted Asset Configuration
 
----
+The wallpaper, several desktop icons, profile image, resume, and background audio are resolved through `src/config/assets.js`. By default, that module uses `https://assets.hrithikjadhav.com`.
 
-# 🌐 Deployment
+Create `.env.local` to use a different compatible asset origin:
 
-This project is deployed using **Cloudflare Pages**.
-
-Deployment pipeline:
-
-```
-GitHub → Cloudflare Pages → Custom Domain
+```env
+VITE_ASSET_BASE=https://assets.example.com
 ```
 
-Each push automatically triggers a new deployment.
+The alternative host must preserve the relative paths declared in `src/config/assets.js`. A local production bundle therefore still needs network access unless those remote assets are moved into the application.
 
----
+## Checks and Production Build
 
-# 📈 Future Improvements
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+npm run preview
+```
 
-Planned upgrades:
+The production bundle is written to `dist/`. There is currently no automated test script.
 
-• Boot screen animation  
-• Window snapping  
-• Desktop file explorer simulation  
-• Mobile responsive desktop UI  
-• Dark mode  
-• Window drag physics  
+## Project Structure
 
----
+```text
+src/App.jsx                 Session, login, boot, and logoff routing
+src/components/Desktop.jsx Window state, layouts, assistant, audio widget
+src/components/Window.jsx  Shared movable window shell
+src/components/windows/    Portfolio content surfaces
+src/config/assets.js        Remote asset origin and paths
+src/styles/                 CSS Modules and global styling
+src/assets/                 Bundled icons and certificate material
+screenshots/                Committed portfolio captures and demos
+```
 
-# 👨‍💻 Author
+## Design Decisions
 
-**Hrithik Jadhav**  
+- Session storage keeps the playful login flow local to the browser without pretending to provide authentication.
+- A recruiter mode opens a focused dashboard/projects/experience layout for faster review.
+- Mobile renders one active application window at a time unless the recruiter stack is selected.
+- Portfolio content stays in dedicated window components, while interaction state remains centralised in the desktop shell.
+- Remote heavy assets keep the repository smaller, at the cost of an external runtime dependency.
 
-Master of Information Technology (Artificial Intelligence)  
-UNSW Sydney
+## Limitations
 
-GitHub  
-https://github.com/Hrithik028
+- The login is a presentation device and does not authenticate users.
+- The shortcut assistant contains fixed navigation choices rather than generated answers.
+- Several visual and document assets depend on the configured external asset host.
+- Contact actions are client-side links/form behaviour; there is no repository-backed server endpoint.
+- The repository has no automated tests or checked-in deployment configuration.
+- Personal details, resume content, certificates, and outbound project links should be reviewed before each public release.
 
-LinkedIn  
-www.linkedin.com/in/hrithik-jadhav-a08068199
+## Author
 
-Portfolio  
-https://hrithikjadhav.com
-
----
-
-⭐ If you like this project, consider starring the repository.
+Hrithik Jadhav — [GitHub](https://github.com/Hrithik028) · [LinkedIn](https://www.linkedin.com/in/hrithik-jadhav-a08068199/)
