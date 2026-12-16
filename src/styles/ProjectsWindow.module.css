@@ -4,10 +4,14 @@
     box-sizing: border-box;
     background: #ece9d8;
     font-family: Tahoma, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .header {
-    margin-bottom: 14px;
+    flex: 0 0 auto;
+    margin-bottom: 12px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -42,6 +46,7 @@
 }
 
 .filterBar {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -74,12 +79,13 @@
 }
 
 .projectList {
+    flex: 1 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
     overflow-y: auto;
-    max-height: calc(100% - 118px);
-    padding: 0 6px 32px 0;
+    padding: 0 6px 24px 0;
     box-sizing: border-box;
 }
 
