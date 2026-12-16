@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import styles from "../../styles/ProjectsWindow.module.css";
 
@@ -119,11 +119,29 @@ const projects = [
 
 export default function ProjectsWindow() {
   const [activeCategory, setActiveCategory] = useState("All");
+  const tabRefs = useRef([]);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All") return projects;
     return projects.filter((project) => project.category === activeCategory);
   }, [activeCategory]);
+
+  const handleTabKeyDown = (event, index) => {
+    let nextIndex = null;
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % CATEGORIES.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + CATEGORIES.length) % CATEGORIES.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = CATEGORIES.length - 1;
+    }
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setActiveCategory(CATEGORIES[nextIndex]);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <div className={styles.container}>
@@ -140,18 +158,26 @@ export default function ProjectsWindow() {
       </div>
 
       <div className={styles.filterBar} role="tablist" aria-label="Filter projects by category">
-        {CATEGORIES.map((category) => (
-          <button
-            key={category}
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === category}
-            onClick={() => setActiveCategory(category)}
-            className={`${styles.filterChip} ${activeCategory === category ? styles.filterChipActive : ""}`}
-          >
-            {category}
-          </button>
-        ))}
+        {CATEGORIES.map((category, index) => {
+          const isSelected = activeCategory === category;
+          return (
+            <button
+              key={category}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              tabIndex={isSelected ? 0 : -1}
+              onClick={() => setActiveCategory(category)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+              className={`${styles.filterChip} ${isSelected ? styles.filterChipActive : ""}`}
+            >
+              {category}
+            </button>
+          );
+        })}
       </div>
 
       <div className={styles.projectList}>
