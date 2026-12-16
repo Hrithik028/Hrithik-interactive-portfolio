@@ -4,19 +4,19 @@ import styles from "../../styles/AboutWindow.module.css";
 
 export default function AboutWindow() {
   const interests = [
-    "Data analytics: SQL, dashboards, reporting",
-    "Software engineering: APIs, testing, Git, clean architecture",
-    "AI/ML: evaluation, feature engineering, deployment mindset",
-    "Automation: Python utilities and workflow improvements",
-    "IT support: triage, troubleshooting, documentation",
-    "Continuous improvement: process, quality, reliability"
+    "Data & analytics engineering: SQL, star schemas, KPI reporting",
+    "Full-stack engineering: TypeScript, React, Express, PostgreSQL",
+    "AI systems & agents: verification harnesses, multi-agent workflows",
+    "CI/CD quality gates: deterministic testing, security & runtime checks",
+    "Cloud & automation: AWS S3/Athena, GitHub Actions, Cloudflare Workers",
+    "IT support & reliability: triage, documentation, clear handovers"
   ];
 
   const strengths = [
-    { label: "Data Analyst", value: "SQL, EDA, KPI reporting, stakeholder communication" },
-    { label: "Software Engineer", value: "React, APIs, maintainable code, testing mindset" },
-    { label: "AI Engineer", value: "ML pipelines, evaluation, iterative improvement, practical deployment" },
-    { label: "IT Service Desk", value: "L1/L2 triage, clear documentation, customer-first support" }
+    { label: "Data & Analytics Engineer", value: "SQL, PostgreSQL, Python, star-schema modelling, KPI reporting" },
+    { label: "Full-Stack Developer", value: "TypeScript, React, Next.js, Node.js, Express, REST APIs" },
+    { label: "AI Systems Builder", value: "Agentic workflows, CI/CD quality gates, contract verification, evaluation" },
+    { label: "Cloud & Operations", value: "AWS S3/Athena, Docker, GitHub Actions, triage & clear documentation" }
   ];
 
   return (
@@ -31,7 +31,7 @@ export default function AboutWindow() {
         <div className={styles.headerText}>
           <h1 className={styles.name}>Hrithik Jadhav</h1>
           <p className={styles.subtitle}>
-            AI & Data Engineer | Software Developer | IT Support
+            Data & Software Engineer | Full-Stack Developer | AI Systems Builder
           </p>
           <div className={styles.badges}>
             <span className={styles.badge}>Open to Opportunities</span>
@@ -56,7 +56,7 @@ export default function AboutWindow() {
 
           <div className={styles.infoItem}>
             <Calendar className={styles.icon} />
-            <span>Graduated 2026</span>
+            <span>Master of IT — Graduated 2026</span>
           </div>
         </div>
 
@@ -64,16 +64,17 @@ export default function AboutWindow() {
           <h2 className={styles.sectionTitle}>About Me</h2>
 
           <p className={styles.paragraph}>
-            I am a Master of IT candidate focused on building practical systems across AI, data,
-            and software engineering. I like work where messy requirements become reliable tools:
-            dashboards, APIs, automation, evaluation loops, and user-facing applications.
+            I am a UNSW Master of IT graduate focused on building practical systems across data
+            analytics, full-stack software engineering, and AI tooling. I turn messy data and
+            complex workflows into clear insights, reliable CI quality gates, and maintainable
+            software products.
           </p>
 
           <p className={styles.paragraph}>
-            My strongest projects sit at the intersection of engineering and analysis: multi-agent
-            LLM workflows, climate prediction, geospatial analytics, and API-driven automation.
-            I care about clear documentation, reproducible work, and systems that are easy for
-            other people to understand and operate.
+            My recent work spans AI-aware CI/CD verification (CodeSentinel), full-stack TypeScript
+            platforms (WorkflowHQ), local-first multi-agent workspaces (Silas), and cloud analytics
+            pipelines. My working principle is simple: validate the data and verify the behavior
+            before trusting the conclusion.
           </p>
         </div>
 
@@ -82,7 +83,7 @@ export default function AboutWindow() {
             <h2 className={styles.sectionTitleNoMargin}>What I Bring</h2>
             <div className={styles.cardHeaderRight}>
               <Wrench className={styles.iconSmall} />
-              <span className={styles.cardHint}>Build + analysis + support</span>
+              <span className={styles.cardHint}>Build + verify + analyse</span>
             </div>
           </div>
 
@@ -97,7 +98,7 @@ export default function AboutWindow() {
         </div>
 
         <div className={styles.block}>
-          <h2 className={styles.sectionTitle}>Interests</h2>
+          <h2 className={styles.sectionTitle}>Focus Areas</h2>
 
           <div className={styles.tags}>
             {interests.map((interest) => (

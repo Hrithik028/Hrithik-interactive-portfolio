@@ -5,90 +5,93 @@ import styles from "../../styles/SkillsWindow.module.css";
 const skillCategories = [
   {
     icon: Code,
-    title: "Core Engineering",
-    subtitle: "Software Engineering fundamentals and practical tooling",
+    title: "Full-Stack & Core Engineering",
+    subtitle: "Typed web applications, APIs, and maintainable architecture",
     skills: [
-      "Python",
+      "TypeScript",
       "JavaScript",
-      "Java",
-      "C",
-      "C++",
-      "Git",
+      "Python",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express",
       "REST APIs",
-      "Modular Architecture"
+      "Java",
+      "Vite"
     ]
   },
   {
     icon: Database,
-    title: "Data & Analytics",
-    subtitle: "Querying, analysis, and decision support",
+    title: "Data & Analytics Engineering",
+    subtitle: "Querying, dimensional modelling, and decision support",
     skills: [
       "SQL",
       "PostgreSQL",
       "SQLite",
       "Pandas",
       "NumPy",
+      "Star-Schema Modelling",
       "Power BI",
       "Tableau",
-      "Data Visualisation",
-      "Excel"
+      "GeoPandas",
+      "Data Visualisation"
     ]
   },
   {
     icon: Cpu,
-    title: "AI / Machine Learning",
-    subtitle: "Model building, evaluation, and applied ML",
+    title: "AI Systems & Verification",
+    subtitle: "Agentic workflows, ML pipelines, and automated quality gates",
     skills: [
-      "Scikit-learn",
+      "Agentic Workflows",
+      "CI/CD Quality Gates",
+      "Atlassian Forge",
+      "Contract Verification",
       "PyTorch",
+      "Scikit-learn",
       "TensorFlow",
-      "Transformers",
-      "OpenCV",
-      "Model Evaluation",
-      "Hyperparameter Tuning"
+      "Model Evaluation"
     ]
   },
   {
     icon: Cloud,
-    title: "Infrastructure & Dev Tools",
-    subtitle: "Deployment-aware development and reproducibility",
+    title: "Cloud, Delivery & Testing",
+    subtitle: "Deployment-aware engineering and automated checks",
     skills: [
-      "Docker",
+      "Git & GitHub Actions",
       "AWS S3",
       "AWS Athena",
       "Boto3",
-      "FastAPI",
-      "Flask",
-      "MongoDB",
-      "Linux Basics",
-      "Data Pipelines"
+      "Cloudflare Workers",
+      "Docker",
+      "FastAPI & Flask",
+      "Playwright",
+      "pytest"
     ]
   },
   {
     icon: Server,
     title: "IT Support & Operations",
-    subtitle: "Support workflows and reliability mindset",
+    subtitle: "Support workflows and operational reliability",
     skills: [
       "Incident Triage",
-      "Troubleshooting & Root Cause Thinking",
+      "Root Cause Troubleshooting",
       "Documentation & Handover",
-      "Access / Login Issue Resolution",
-      "Ticketing-style Workflow",
+      "Access / Login Resolution",
+      "Ticketing Workflows",
       "Customer Communication"
     ]
   },
   {
     icon: ShieldCheck,
-    title: "Professional Practices",
-    subtitle: "How you work in teams and deliver outcomes",
+    title: "Engineering Practices",
+    subtitle: "How systems are designed, reviewed, and shipped",
     skills: [
       "Stakeholder Communication",
       "Agile / Team Delivery",
       "Technical Documentation",
       "Requirements Clarification",
-      "Prioritisation Under Deadlines",
       "Systems Thinking",
-      "Structured Reporting"
+      "Evidence-Based Verification"
     ]
   }
 ];
@@ -99,7 +102,7 @@ export default function SkillsWindow() {
       <div className={styles.header}>
         <h1 className={styles.title}>Technical Skills</h1>
         <p className={styles.subtitle}>
-          Balanced across Data Analytics, Software Engineering, and IT Support.
+          Spanning Full-Stack Engineering, Data & Analytics, AI Systems, and Cloud Delivery.
         </p>
       </div>
 
