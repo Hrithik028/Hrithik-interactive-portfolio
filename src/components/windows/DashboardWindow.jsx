@@ -9,9 +9,9 @@ import styles from "../../styles/DashboardWindow.module.css";
 
 export default function DashboardWindow({ onOpen }) {
     const roleFit = [
-        "Software development, data analytics, cloud APIs, and AI systems",
-        "Python, SQL, AWS S3/Athena, Docker, REST APIs, Power BI, and Git",
-        "Comfortable across build, analysis, documentation, support, and stakeholder communication"
+        "Full-stack software engineering, data & analytics engineering, cloud APIs, and AI systems",
+        "TypeScript, Python, React, SQL, PostgreSQL, AWS S3/Athena, Docker, CI/CD, and Atlassian Forge",
+        "Comfortable across system design, verification gates, analytics, documentation, and stakeholder delivery"
     ];
 
     return (
@@ -19,7 +19,7 @@ export default function DashboardWindow({ onOpen }) {
             <div className={styles.header}>
                 <h1>Hrithik Jadhav</h1>
                 <div className={styles.subtitle}>
-                    AI & Data Engineer | Software Developer | IT Support
+                    Data & Software Engineer | Full-Stack Developer | AI Systems Builder
                 </div>
                 <div className={styles.status}>
                     Sydney, Australia - Open to Opportunities
@@ -30,31 +30,31 @@ export default function DashboardWindow({ onOpen }) {
                 <div>
                     <h2>Quick Signal</h2>
                     <p>
-                        UNSW Master of IT graduate building useful software, data, cloud, and AI-enabled systems with
-                        a practical delivery mindset.
+                        UNSW Master of IT graduate (2026) building verified software, full-stack platforms, cloud data
+                        pipelines, and AI-aware CI/CD tooling.
                     </p>
                 </div>
                 <div className={styles.signalGrid}>
-                    <div><strong>4</strong><span>featured projects</span></div>
-                    <div><strong>2026</strong><span>completed MIT</span></div>
-                    <div><strong>AWS</strong><span>analytics pipeline</span></div>
+                    <div><strong>9</strong><span>public projects</span></div>
+                    <div><strong>2026</strong><span>UNSW MIT grad</span></div>
+                    <div><strong>AI + Data</strong><span>full-stack & CI</span></div>
                 </div>
             </div>
 
             <div className={styles.grid}>
                 <div className={styles.card}>
                     <h2>Featured Project</h2>
-                    <strong>AWS Job Market Skills Analytics Pipeline</strong>
+                    <strong>CodeSentinel — AI-Aware CI/CD Quality Gate</strong>
                     <p>
-                        Python ETL pipeline using S3, Athena, SQL, and jobs API data to analyse
-                        Australian tech skill demand across software, data, cloud, and support roles.
+                        Validates AI-assisted code before merge and deployment using deterministic tests, security
+                        checks, isolated runtime validation, and Atlassian Forge PR telemetry.
                     </p>
 
                     <button
                         onClick={() => onOpen("projects")}
                         className={styles.linkButton}
                     >
-                        View Project <ExternalLink size={14} />
+                        Explore All Projects <ExternalLink size={14} />
                     </button>
                 </div>
 
@@ -70,7 +70,7 @@ export default function DashboardWindow({ onOpen }) {
                     </div>
 
                     <div className={styles.skills}>
-                        {["Python", "Java", "React", "SQL", "PyTorch", "Docker"].map((skill) => (
+                        {["TypeScript", "Python", "React", "SQL", "PostgreSQL", "AWS", "Docker", "CI/CD"].map((skill) => (
                             <span key={skill} className={styles.skillBadge}>
                                 {skill}
                             </span>

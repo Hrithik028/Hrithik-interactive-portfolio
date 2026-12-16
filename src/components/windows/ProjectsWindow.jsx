@@ -1,65 +1,161 @@
+import { useMemo, useState } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import styles from "../../styles/ProjectsWindow.module.css";
 
+const CATEGORIES = ["All", "AI Systems", "Full-Stack", "Data & Cloud", "Backend / API"];
+
 const projects = [
+  {
+    title: "CodeSentinel — AI-Aware CI/CD Quality Gate",
+    period: "2026",
+    category: "AI Systems",
+    description:
+      "AI-aware CI/CD quality gate validating AI-assisted code before merge and deployment by combining deterministic tests, security analysis, isolated runtime checks, and Atlassian Forge PR telemetry.",
+    impact:
+      "Produces explainable PR verification findings and automated quality gates for modern AI-assisted engineering workflows.",
+    techStack: ["JavaScript", "Atlassian Forge", "GitHub Actions", "CI/CD", "Security Checks", "Runtime Validation"],
+    type: "AI CI/CD Gate",
+    github: "https://github.com/Hrithik028/CodeSentinel",
+    secondaryUrl: "https://github.com/Hrithik028/codesentinel-demo",
+    secondaryLabel: "Demo Repo"
+  },
+  {
+    title: "WorkflowHQ — Full-Stack Task Workflow Platform",
+    period: "2026",
+    category: "Full-Stack",
+    description:
+      "Full-stack task and operations workflow platform built with TypeScript, React, Express, PostgreSQL, and structured REST APIs.",
+    impact:
+      "Delivers end-to-end typed CRUD workflows, relational persistence, and clean separation between API services and React UI.",
+    techStack: ["TypeScript", "React", "Express", "PostgreSQL", "Node.js", "REST APIs"],
+    type: "Full-Stack Platform",
+    github: "https://github.com/Hrithik028/workflowhq"
+  },
+  {
+    title: "Silas — Local-First Multi-Bot Workspace",
+    period: "2026",
+    category: "AI Systems",
+    description:
+      "Local-first multi-bot workspace that runs on your existing ChatGPT, Claude, or Grok models, giving each agent its own persistent memory, routines, and computer tooling.",
+    impact:
+      "Built modular TypeScript orchestration for multi-room agent workflows, scheduled routines, and release automation.",
+    techStack: ["TypeScript", "Agentic Workflows", "LLM Orchestration", "Node.js", "Playwright"],
+    type: "Agentic Workspace",
+    github: "https://github.com/Hrithik028/Silas"
+  },
+  {
+    title: "BuildStencil — Contract-Based AI Verification Harness",
+    period: "2026",
+    category: "AI Systems",
+    description:
+      "Prototype AI software development factory and pytest verification harness that evaluates generated code changes against formal JSON behavioral contracts.",
+    impact:
+      "Tracks per-scenario pass/fail outcomes, regression detection, and replayable candidate verification artifacts.",
+    techStack: ["Python", "pytest", "Contract Testing", "AI Verification", "JSON"],
+    type: "Verification Harness",
+    github: "https://github.com/Hrithik028/BuildStencil"
+  },
+  {
+    title: "Australian Insurance Analytics Workbench",
+    period: "2026",
+    category: "Data & Cloud",
+    description:
+      "APRA general insurance portfolio analytics and interpretable freMTPL2 actuarial pricing workbench built for transparent risk modelling.",
+    impact:
+      "Combines regulatory portfolio metrics with interpretable pricing models and reproducible Python analytics.",
+    techStack: ["Python", "Pandas", "Scikit-learn", "Actuarial Analytics", "Data Visualisation"],
+    type: "Risk & Pricing Analytics",
+    github: "https://github.com/Hrithik028/australian-insurance-analytics-workbench"
+  },
   {
     title: "AWS Job Market Skills Analytics Pipeline",
     period: "May 2026 - Jun 2026",
+    category: "Data & Cloud",
     description:
-      "End-to-end analytics pipeline collecting, cleaning, storing, and analysing Australian tech job listings across software, data, cloud, IT support, and AWS roles.",
+      "End-to-end analytics pipeline collecting, cleaning, storing, and analysing Australian tech job listings across software, data, cloud, and IT support roles.",
     impact:
-      "Stored raw and processed datasets in Amazon S3, queried demand patterns with AWS Athena/SQL, and produced charts plus recruiter-friendly GitHub documentation.",
+      "Stored raw and processed datasets in Amazon S3, queried demand patterns with AWS Athena/SQL, and generated reproducible demand reports.",
     techStack: ["Python", "Pandas", "Boto3", "Amazon S3", "AWS Athena", "SQL", "Adzuna API"],
     type: "Cloud Data Analytics",
-    github: "https://github.com/Hrithik028"
+    github: "https://github.com/Hrithik028/AWS-Job-Market-Analytics"
   },
   {
-    title: "Public Transport API & Data Processing System",
+    title: "Sydney Transit GTFS REST API",
     period: "Nov 2025 - Dec 2025",
+    category: "Backend / API",
     description:
-      "Python and Flask REST API system for processing and serving real-world public transport data across routes, stops, and trips.",
+      "Role-based Flask REST API for importing, querying, and visualising Transport for NSW GTFS data across routes, stops, and trips.",
     impact:
-      "Implemented validation, pagination, fuzzy search, structured SQL workflows, and modular backend documentation for maintainable delivery.",
-    techStack: ["Python", "Flask-RESTX", "SQLite", "Pandas", "REST APIs", "RapidFuzz"],
+      "Implemented validation, pagination, fuzzy search, Swagger docs, pytest suites, and automated CI checks.",
+    techStack: ["Python", "Flask-RESTX", "SQLite", "Pandas", "REST APIs", "pytest", "GitHub Actions"],
     type: "Backend / API",
-    github: "https://github.com/Hrithik028"
+    github: "https://github.com/Hrithik028/Sydney-Transit-GTFS-API"
   },
   {
     title: "Multi-Agent Code Translation System",
     period: "Sept 2025 - Dec 2025",
+    category: "AI Systems",
     description:
-      "Multi-agent software system automating code translation workflows across planning, translation, validation, and review stages.",
+      "UNSW COMP9900 capstone multi-agent LLM system automating Python ↔ Java code translation across planning, translation, execution-based verification, and review stages.",
     impact:
-      "Built modular backend pipelines, integrated LLM APIs, and developed evaluation workflows to measure translation quality and functional correctness.",
+      "Built modular backend pipelines, integrated LLM APIs, and developed automated test harnesses to measure functional correctness.",
     techStack: ["Python", "Docker", "AST Parsing", "OpenAI APIs", "Streamlit", "Git"],
     type: "AI Systems",
     github: "https://github.com/Hrithik028/Large-Language-Model-Code-Translation"
   },
   {
-    title: "Airbnb Market Analysis & Geospatial Data Visualisation",
+    title: "Airbnb Market Analysis & Geospatial Visualisation",
     period: "Dec 2025 - Jan 2026",
+    category: "Data & Cloud",
     description:
-      "Sydney Airbnb listing analysis identifying pricing patterns, suburb-level demand trends, room-type differences, and availability patterns.",
+      "Reproducible visual analytics pipeline analysing Sydney Airbnb pricing patterns, suburb-level demand trends, room-type differences, and spatial distribution.",
     impact:
-      "Cleaned and validated listing datasets, then created visualisations for non-technical audiences using statistical and geographic analysis.",
-    techStack: ["Python", "Pandas", "GeoPandas", "Matplotlib"],
+      "Cleaned and validated listing datasets, then produced choropleth maps and executive visualisations for non-technical audiences.",
+    techStack: ["Python", "Pandas", "GeoPandas", "Matplotlib", "GeoJSON"],
     type: "Data Visualisation",
-    github: "https://github.com/Hrithik028/Airbnb-Visual-Analytics"
+    github: "https://github.com/Hrithik028/Airbnb_Visual_Analytics"
   }
 ];
 
 export default function ProjectsWindow() {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All") return projects;
+    return projects.filter((project) => project.category === activeCategory);
+  }, [activeCategory]);
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
         <div>
           <h1 className={styles.title}>GitHub Projects</h1>
-          <p className={styles.subtitle}>Resume-backed project evidence across cloud, APIs, AI systems, and analytics.</p>
+          <p className={styles.subtitle}>
+            Public repository evidence across AI systems, full-stack platforms, cloud analytics, and APIs.
+          </p>
         </div>
+        <span className={styles.versionBadge}>
+          {filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"}
+        </span>
+      </div>
+
+      <div className={styles.filterBar} role="tablist" aria-label="Filter projects by category">
+        {CATEGORIES.map((category) => (
+          <button
+            key={category}
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === category}
+            onClick={() => setActiveCategory(category)}
+            className={`${styles.filterChip} ${activeCategory === category ? styles.filterChipActive : ""}`}
+          >
+            {category}
+          </button>
+        ))}
       </div>
 
       <div className={styles.projectList}>
-        {projects.map((project) => (
+        {filteredProjects.map((project) => (
           <div key={project.title} className={styles.projectCard}>
             <div className={styles.cardHeader}>
               <div className={styles.leftSection}>
@@ -90,18 +186,20 @@ export default function ProjectsWindow() {
                 className={styles.actionLink}
               >
                 <Github size={14} />
-                View Code
+                View on GitHub
               </a>
 
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.actionSecondary}
-              >
-                <ExternalLink size={14} />
-                Repository
-              </a>
+              {project.secondaryUrl ? (
+                <a
+                  href={project.secondaryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.actionSecondary}
+                >
+                  <ExternalLink size={14} />
+                  {project.secondaryLabel || "Live Demo"}
+                </a>
+              ) : null}
             </div>
           </div>
         ))}

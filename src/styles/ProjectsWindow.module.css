@@ -41,12 +41,44 @@
     font-weight: 800;
 }
 
+.filterBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.filterChip {
+    padding: 4px 10px;
+    background: #f5f3e6;
+    border: 1px solid #aca899;
+    box-shadow: inset 1px 1px #fff;
+    color: #222;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.filterChip:hover {
+    background: #e9f1ff;
+    border-color: #7aa7e8;
+}
+
+.filterChipActive {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #0b3f93;
+    box-shadow: inset 1px 1px #eff6ff;
+}
+
 .projectList {
     display: flex;
     flex-direction: column;
     gap: 12px;
     overflow-y: auto;
-    max-height: calc(100% - 78px);
+    max-height: calc(100% - 118px);
     padding: 0 6px 32px 0;
     box-sizing: border-box;
 }

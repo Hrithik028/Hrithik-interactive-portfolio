@@ -30,7 +30,7 @@ These committed screenshots document a captured revision and were not regenerate
 - Windows-style login, boot, desktop, taskbar, and logoff flow
 - Open, focus, drag, minimize, maximize, restore, and close window controls
 - Separate desktop, tablet, and mobile layouts with a stacked recruiter preset
-- About, dashboard, experience, projects, skills, research, resume, and contact surfaces
+- About, dashboard, experience, filterable projects (9 public repositories across AI systems, full-stack, data/cloud, and APIs), skills, research, resume, and contact surfaces
 - A shortcut-based portfolio assistant that opens the most relevant window; it is not an AI chatbot
 - Background-audio playback, mute, volume, track state, and a movable music widget
 - Session-scoped login state plus locally persisted audio preferences
@@ -63,7 +63,7 @@ flowchart TD
 | Icons | Fluent UI React Icons, Lucide React |
 | Quality | ESLint, TypeScript checking for JavaScript modules |
 
-`@supabase/supabase-js` is listed in `package.json`, but the current application source does not use a Supabase backend.
+All runtime dependencies are client-side only; no backend database client is bundled.
 
 ## Run Locally
 
