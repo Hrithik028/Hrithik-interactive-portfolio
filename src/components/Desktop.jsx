@@ -410,10 +410,16 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
             h: window.innerHeight - taskbarHeight,
           };
         } else if (next[id]) {
+          const maxW = Math.max(320, window.innerWidth - 16);
+          const maxH = Math.max(240, window.innerHeight - taskbarHeight - 16);
+          const w = Math.min(next[id].w ?? 600, maxW);
+          const h = Math.min(next[id].h ?? 500, maxH);
           next[id] = {
             ...next[id],
-            x: Math.max(0, Math.min(next[id].x ?? 0, window.innerWidth - (next[id].w ?? 600))),
-            y: Math.max(0, Math.min(next[id].y ?? 0, window.innerHeight - taskbarHeight - (next[id].h ?? 500))),
+            w,
+            h,
+            x: Math.max(0, Math.min(next[id].x ?? 0, window.innerWidth - w)),
+            y: Math.max(0, Math.min(next[id].y ?? 0, window.innerHeight - taskbarHeight - h)),
           };
         }
       }
@@ -485,9 +491,17 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
         contact: { w: 640, h: 520 },
       };
 
+      const raw = { ...base, ...(presets[windowId] ?? {}) };
+      const maxW = Math.max(320, window.innerWidth - 16);
+      const maxH = Math.max(240, window.innerHeight - taskbarHeight - 16);
+      const w = Math.min(raw.w, maxW);
+      const h = Math.min(raw.h, maxH);
+      const x = Math.max(0, Math.min(raw.x, window.innerWidth - w));
+      const y = Math.max(0, Math.min(raw.y, window.innerHeight - taskbarHeight - h));
+
       return {
         ...prev,
-        [windowId]: { ...base, ...(presets[windowId] ?? {}) },
+        [windowId]: { x, y, w, h },
       };
     });
   };
