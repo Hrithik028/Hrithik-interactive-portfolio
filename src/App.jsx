@@ -6,6 +6,9 @@ import LogoffScreen from "./components/LogoffScreen";
 
 const KEY = "xp_session";
 
+// Visitors land straight on the desktop. Logging off still shows the login and boot screens.
+const GUEST = { name: "Guest", mode: "Guest" };
+
 function safeParse(json) {
   try {
     return JSON.parse(json);
@@ -17,7 +20,7 @@ function safeParse(json) {
 function App() {
   const [session, setSession] = useState(() => {
     const saved = sessionStorage.getItem(KEY);
-    return saved ? safeParse(saved) : null;
+    return (saved && safeParse(saved)) || GUEST;
   });
   const [loggingOff, setLoggingOff] = useState(false);
   const [booted, setBooted] = useState(() => Boolean(session));

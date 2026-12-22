@@ -7,7 +7,7 @@ export default function AboutWindow() {
     "Data & analytics engineering: SQL, star schemas, KPI reporting",
     "Full-stack engineering: TypeScript, React, Express, PostgreSQL",
     "AI systems & agents: verification harnesses, multi-agent workflows",
-    "CI/CD quality gates: deterministic testing, security & runtime checks",
+    "CI/CD quality gates: deterministic testing & security checks",
     "Cloud & automation: AWS S3/Athena, GitHub Actions, Cloudflare Workers",
     "IT support & reliability: triage, documentation, clear handovers"
   ];

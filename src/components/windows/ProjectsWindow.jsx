@@ -6,15 +6,15 @@ const CATEGORIES = ["All", "AI Systems", "Full-Stack", "Data & Cloud", "Backend 
 
 const projects = [
   {
-    title: "CodeSentinel — AI-Aware CI/CD Quality Gate",
+    title: "CodeSentinel — Security Findings Tracked in Jira",
     period: "2026",
     category: "AI Systems",
     description:
-      "AI-aware CI/CD quality gate validating AI-assisted code before merge and deployment by combining deterministic tests, security analysis, isolated runtime checks, and Atlassian Forge PR telemetry.",
+      "Local-first security scanner with twelve explainable rules, a command-line tool that can fail a CI build, and an Atlassian Forge app that tracks serious findings in Jira.",
     impact:
-      "Produces explainable PR verification findings and automated quality gates for modern AI-assisted engineering workflows.",
-    techStack: ["JavaScript", "Atlassian Forge", "GitHub Actions", "CI/CD", "Security Checks", "Runtime Validation"],
-    type: "AI CI/CD Gate",
+      "Files one Jira issue per critical or high finding, closes it when the code is fixed, and opens a new one if the problem returns.",
+    techStack: ["JavaScript", "Atlassian Forge", "GitHub Actions", "Static Analysis", "Jira", "Rovo"],
+    type: "Security Tooling",
     github: "https://github.com/Hrithik028/CodeSentinel",
     secondaryUrl: "https://github.com/Hrithik028/codesentinel-demo",
     secondaryLabel: "Demo Repo"
@@ -36,12 +36,12 @@ const projects = [
     period: "2026",
     category: "AI Systems",
     description:
-      "Local-first multi-bot workspace that runs on your existing ChatGPT, Claude, or Grok models, giving each agent its own persistent memory, routines, and computer tooling.",
+      "Desktop app for your own AI bots, started from the dusk bot project. Each bot has its own memory, skills, and browser, and risky steps wait for approval.",
     impact:
-      "Built modular TypeScript orchestration for multi-room agent workflows, scheduled routines, and release automation.",
-    techStack: ["TypeScript", "Agentic Workflows", "LLM Orchestration", "Node.js", "Playwright"],
+      "Built as a Tauri 2 app with Rust logic and Svelte screens, connecting to local models, API keys, or an existing AI subscription.",
+    techStack: ["Rust", "Tauri 2", "Svelte", "TypeScript", "LLM Orchestration"],
     type: "Agentic Workspace",
-    github: "https://github.com/Hrithik028/Silas"
+    github: "https://github.com/Hrithik028/Silas/tree/personal-bot"
   },
   {
     title: "BuildStencil — Contract-Based AI Verification Harness",

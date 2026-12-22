@@ -44,10 +44,10 @@ export default function DashboardWindow({ onOpen }) {
             <div className={styles.grid}>
                 <div className={styles.card}>
                     <h2>Featured Project</h2>
-                    <strong>CodeSentinel — AI-Aware CI/CD Quality Gate</strong>
+                    <strong>CodeSentinel — Security Findings Tracked in Jira</strong>
                     <p>
-                        Validates AI-assisted code before merge and deployment using deterministic tests, security
-                        checks, isolated runtime validation, and Atlassian Forge PR telemetry.
+                        Scans code for security problems, files one Jira issue per serious finding, and closes
+                        it when the code is fixed.
                     </p>
 
                     <button

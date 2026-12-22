@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ASSETS } from "../config/assets";
 import styles from "../styles/Desktop.module.css";
+import overviewIcon from "../assets/icons/start-here.png";
 import assistantIcon from "../assets/icons/Assistant.png";
 import { Pause, Play, Volume1, Volume2, VolumeX } from "lucide-react";
 
 import Taskbar from "./Taskbar";
 import Window from "./Window";
+import OverviewWindow from "./windows/OverviewWindow";
 
 const AboutWindow = lazy(() => import("./windows/AboutWindow"));
 const ProjectsWindow = lazy(() => import("./windows/ProjectsWindow"));
@@ -25,12 +27,17 @@ const MOBILE_MAX = 639;
 const TABLET_MAX = 1023;
 const AUDIO_VOLUME_KEY = "desktop_background_volume";
 const AUDIO_MUTED_KEY = "desktop_background_muted";
-const AUDIO_PLAYING_KEY = "desktop_background_playing";
 const AUDIO_TRACK_KEY = "desktop_background_track";
 const AUDIO_WIDGET_POS_KEY = "desktop_audio_widget_position";
 
 
 const desktopIcons = [
+  {
+    id: "overview",
+    iconSrc: overviewIcon,
+    label: "Start Here",
+    component: OverviewWindow,
+  },
   {
     id: "about",
     iconSrc: ASSETS.icons.myComputer,
@@ -95,6 +102,19 @@ function getViewportMode() {
   return "desktop";
 }
 
+// Fills most of the desktop but leaves the icon column visible.
+function computeOverviewFrame(vw, vh, taskbarHeight) {
+  const left = vw > TABLET_MAX ? 116 : 8;
+  const w = Math.min(1240, vw - left - 12);
+  const h = Math.min(860, vh - taskbarHeight - 20);
+  return {
+    x: Math.max(left, Math.round((vw - w) / 2)),
+    y: Math.max(8, Math.round((vh - taskbarHeight - h) / 2)),
+    w,
+    h,
+  };
+}
+
 function computeRecruiterPreset(vw, vh, taskbarHeight, viewportMode) {
   const availableH = vh - taskbarHeight;
   const gap = viewportMode === "mobile" ? 10 : 14;
@@ -155,31 +175,36 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
   const isRecruiterMode =
     String(session?.mode || "").toLowerCase() === "recruiter";
 
-  const defaultOpen = isRecruiterMode ? ["dashboard"] : [];
-  const defaultActive = isRecruiterMode ? "dashboard" : null;
+  const defaultOpen = isRecruiterMode ? ["dashboard"] : ["overview"];
+  const defaultActive = isRecruiterMode ? "dashboard" : "overview";
 
   const [openWindows, setOpenWindows] = useState(defaultOpen);
   const [activeWindow, setActiveWindow] = useState(defaultActive);
   const [hasShownPreset, setHasShownPreset] = useState(false);
   const [winState, setWinState] = useState({});
-  const [frames, setFrames] = useState({});
+  const [frames, setFrames] = useState(() => ({
+    overview: computeOverviewFrame(
+      window.innerWidth,
+      window.innerHeight,
+      DESKTOP_TASKBAR_HEIGHT
+    ),
+  }));
   const [viewport, setViewport] = useState(() => getViewportMode());
   const [selectedIcon, setSelectedIcon] = useState(null);
   const [contextMenu, setContextMenu] = useState(null);
-  const [assistantOpen, setAssistantOpen] = useState(true);
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [recruiterStackMode, setRecruiterStackMode] = useState(false);
   const [desktopTime, setDesktopTime] = useState(() => new Date());
   const [audioVolume, setAudioVolume] = useState(() => {
-    const saved = Number(window.localStorage.getItem(AUDIO_VOLUME_KEY));
-    return Number.isFinite(saved) ? Math.min(1, Math.max(0, saved)) : 0.18;
+    const stored = window.localStorage.getItem(AUDIO_VOLUME_KEY);
+    const saved = Number(stored);
+    return stored !== null && Number.isFinite(saved) ? Math.min(1, Math.max(0, saved)) : 0.18;
   });
   const [audioMuted, setAudioMuted] = useState(
     () => window.localStorage.getItem(AUDIO_MUTED_KEY) === "true"
   );
-  const [audioPlaying, setAudioPlaying] = useState(() => {
-    const saved = window.localStorage.getItem(AUDIO_PLAYING_KEY);
-    return saved === null ? true : saved === "true";
-  });
+  // Music never starts by itself; it plays when a visitor presses play.
+  const [audioPlaying, setAudioPlaying] = useState(false);
   const [audioAutoplayBlocked, setAudioAutoplayBlocked] = useState(false);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(() => {
     const saved = Number(window.localStorage.getItem(AUDIO_TRACK_KEY));
@@ -246,10 +271,6 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
   }, [audioMuted]);
 
   useEffect(() => {
-    window.localStorage.setItem(AUDIO_PLAYING_KEY, String(audioPlaying));
-  }, [audioPlaying]);
-
-  useEffect(() => {
     window.localStorage.setItem(AUDIO_TRACK_KEY, String(currentTrackIndex));
   }, [currentTrackIndex]);
 
@@ -279,12 +300,12 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
       return;
     }
 
-    audioRef.current.load();
-
     if (!audioPlaying) {
       audioRef.current.pause();
       return;
     }
+
+    audioRef.current.load();
 
     const playPromise = audioRef.current.play();
     if (playPromise?.catch) {
@@ -473,6 +494,11 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
       const base = { x: 110 + index * 28, y: 80 + index * 28, w: 600, h: 500 };
 
       const presets = {
+        overview: computeOverviewFrame(
+          window.innerWidth,
+          window.innerHeight,
+          taskbarHeight
+        ),
         dashboard: {
           x: 90,
           y: 70,
@@ -741,9 +767,9 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
 
   const assistantItems = [
     {
-      id: "dashboard",
+      id: "overview",
       title: "Start Here",
-      body: "Fast recruiter overview, role fit, and direct actions."
+      body: "Who I am, nine projects to try, experience, and skills."
     },
     {
       id: "projects",
@@ -867,7 +893,7 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
   const renderDesktopShell = () => (
     <>
       <div
-      className="absolute top-3 left-3 z-10 grid grid-cols-1 gap-1 md:gap-3 overflow-y-auto pr-1"
+      className="absolute top-3 left-3 z-10 grid grid-cols-1 gap-1 overflow-y-auto pr-1"
       style={{ maxHeight: `calc(100vh - ${taskbarHeight}px)` }}
       >
         {desktopIcons.map((icon) => (
@@ -1137,7 +1163,7 @@ export default function Desktop({ session, onLogout, audioReady = true }) {
       <audio
         ref={audioRef}
         src={currentTrack.src}
-        preload={audioReady ? "auto" : "none"}
+        preload="none"
       />
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none"

@@ -1,6 +1,6 @@
 # Hrithik Jadhav — Interactive Windows-Style Portfolio
 
-A React portfolio presented as a Windows XP-inspired desktop. Visitors pass through a lightweight login and boot sequence, then explore projects, experience, skills, research, resume, and contact content through desktop shortcuts, movable windows, and a taskbar.
+A React portfolio presented as a Windows XP-inspired desktop. Visitors land on a desktop with one window open: who Hrithik is, experience, skills, and nine projects that each run a small demo in the page. Everything else is reachable through desktop shortcuts, movable windows, and a taskbar.
 
 > **Status:** Implemented frontend portfolio with responsive desktop, tablet, and mobile layouts. The repository includes lint, type-check, and production-build scripts, but no automated tests or checked-in deployment workflow.
 
@@ -27,7 +27,8 @@ These committed screenshots document a captured revision and were not regenerate
 
 ## Implemented Experience
 
-- Windows-style login, boot, desktop, taskbar, and logoff flow
+- A Start Here overview with a profile and nine project demos; each project has its own link, such as `/#codesentinel`
+- Windows-style desktop and taskbar, with the login and boot screens shown after logging off
 - Open, focus, drag, minimize, maximize, restore, and close window controls
 - Separate desktop, tablet, and mobile layouts with a stacked recruiter preset
 - About, dashboard, experience, filterable projects (9 public repositories across AI systems, full-stack, data/cloud, and APIs), skills, research, resume, and contact surfaces
@@ -106,6 +107,9 @@ src/App.jsx                 Session, login, boot, and logoff routing
 src/components/Desktop.jsx Window state, layouts, assistant, audio widget
 src/components/Window.jsx  Shared movable window shell
 src/components/windows/    Portfolio content surfaces
+src/components/demos/      One small interactive demo per project
+src/data/overview.js        Text and links for the overview
+src/lib/codesentinel/       Rules and issue logic copied from CodeSentinel
 src/config/assets.js        Remote asset origin and paths
 src/styles/                 CSS Modules and global styling
 src/assets/                 Bundled icons and certificate material
