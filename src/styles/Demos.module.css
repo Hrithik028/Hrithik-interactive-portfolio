@@ -1,0 +1,513 @@
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sentinel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+.versus {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 12px;
+}
+
+.panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #a9bfe8;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.panelBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 32px;
+    padding: 4px 10px;
+    background: #e3ebfb;
+    color: #0b2f7a;
+    font-weight: 700;
+}
+
+.quiet {
+    color: #4a5468;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.pad {
+    padding: 12px;
+}
+
+.lead {
+    max-width: 68ch;
+}
+
+.button,
+.primary {
+    min-height: 32px;
+    padding: 4px 13px;
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    background: linear-gradient(#fff, #ecebe5 85%, #d8d0c4);
+    color: #1b1f2a;
+    cursor: pointer;
+}
+
+/* The green of the XP Start button marks the one action to try first. */
+.primary {
+    border-color: #2a6a10;
+    background: #397f1a;
+    color: #fff;
+    font-weight: 700;
+}
+
+.button:hover {
+    box-shadow: inset 0 0 0 2px #f8b636;
+}
+
+.primary:hover {
+    background: #2f6d14;
+}
+
+.primary:disabled {
+    border-color: #b5b2a3;
+    background: #dcd9ca;
+    color: #5f5c50;
+    cursor: not-allowed;
+}
+
+.buttonRow,
+.buttonRowFlush {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.buttonRow {
+    padding: 10px;
+    border-top: 1px solid #d5dcec;
+}
+
+.pad .buttonRowFlush {
+    margin-top: 10px;
+}
+
+.message {
+    max-width: 72ch;
+    padding: 8px 11px;
+    background: #ffffe1;
+    border: 1px solid #c9c08a;
+    border-radius: 3px;
+}
+
+/* CodeSentinel */
+.editor {
+    position: relative;
+    flex: 1;
+    height: 190px;
+    min-height: 190px;
+    overflow: hidden;
+}
+
+.editorBack,
+.editorInput {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 10px 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    font: 13px/22px "Lucida Console", Consolas, "DejaVu Sans Mono", monospace;
+    white-space: pre;
+    tab-size: 2;
+}
+
+.editorBack {
+    overflow: hidden;
+    color: transparent;
+}
+
+.editorInput {
+    padding-inline: 12px;
+    border: 0;
+    background: transparent;
+    color: #16213a;
+    resize: none;
+}
+
+.line,
+.lineBad {
+    display: block;
+    height: 22px;
+    min-width: 100%;
+    width: max-content;
+    padding: 0 12px;
+}
+
+.lineBad {
+    background: #ffd9d4;
+    box-shadow: inset 4px 0 0 #c0271a;
+}
+
+.editorScanning::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 34px;
+    background: linear-gradient(transparent, rgb(36 94 220 / 0.22));
+    border-bottom: 2px solid #245edc;
+    pointer-events: none;
+    animation: sweep 700ms linear;
+}
+
+@keyframes sweep {
+    from { transform: translateY(-36px); }
+    to { transform: translateY(190px); }
+}
+
+.verdict {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 40px;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #d5dcec;
+}
+
+.bad { color: #b02014; }
+.good { color: #2c6a12; }
+
+.tickets {
+    height: 192px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: #f3f5fa;
+}
+
+.ticket,
+.ticketDone {
+    flex: none;
+    padding: 8px 10px;
+    border: 1px solid #c8d2e6;
+    border-radius: 3px;
+    background: #fff;
+    animation: file-in 260ms ease-out;
+}
+
+.ticketDone .ticketTitle {
+    text-decoration: line-through;
+    color: #4a5468;
+}
+
+.ticketTop {
+    display: flex;
+    justify-content: space-between;
+}
+
+.ticketTitle {
+    margin: 2px 0;
+}
+
+.tagOpen,
+.tagDone {
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tagOpen {
+    background: #ffd9d4;
+    color: #8c170d;
+}
+
+.tagDone {
+    background: #d9efcd;
+    color: #245710;
+}
+
+@keyframes file-in {
+    from { transform: translateY(-14px); opacity: 0; }
+}
+
+/* WorkflowHQ */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.lane {
+    min-height: 180px;
+    padding: 8px;
+    border-radius: 4px;
+    background: #eef1f8;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.laneTitle {
+    font-weight: 700;
+    color: #0b2f7a;
+}
+
+.card {
+    padding: 7px 9px;
+    border: 1px solid #c8d2e6;
+    border-radius: 3px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.card strong {
+    display: block;
+    line-height: 1.3;
+}
+
+.moveTo {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #4a5468;
+}
+
+.moveTo select {
+    width: 100%;
+}
+
+.moveTo select,
+.inlineLabel select {
+    min-height: 26px;
+    border: 1px solid #7f9db9;
+    background: #fff;
+    color: #1b1f2a;
+}
+
+.inlineLabel {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 400;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+}
+
+.check input {
+    width: 16px;
+    height: 16px;
+    accent-color: #397f1a;
+}
+
+.pad .message {
+    margin-top: 6px;
+}
+
+/* Silas */
+.chat {
+    min-height: 250px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.bubbleYou,
+.bubbleBot {
+    max-width: min(80%, 440px);
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+.bubbleYou {
+    align-self: flex-end;
+    background: #245edc;
+    color: #fff;
+}
+
+.bubbleBot {
+    align-self: flex-start;
+    background: #e9edf6;
+}
+
+.askRow {
+    display: flex;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+/* BuildStencil */
+.bigCount {
+    font: 700 23px/1.2 "Trebuchet MS", Tahoma, sans-serif;
+    color: #0b2f7a;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cells {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 4px;
+}
+
+.cellOk,
+.cellBad {
+    aspect-ratio: 1;
+    border-radius: 2px;
+}
+
+.cellOk { background: #67ab49; }
+.cellBad { background: #c0271a; }
+
+/* Bars and sliders */
+.barRow {
+    display: grid;
+    grid-template-columns: 108px 1fr 62px;
+    align-items: center;
+    gap: 9px;
+    min-height: 26px;
+}
+
+.barTrack {
+    height: 14px;
+}
+
+.bar,
+.barDim {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    border-radius: 0 3px 3px 0;
+    background: #245edc;
+}
+
+.barDim { background: #a9bfe8; }
+
+.barValue {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin-bottom: 7px;
+}
+
+.slider input {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 24px;
+    accent-color: #245edc;
+}
+
+.slider output {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Jobs, transit, translation, Airbnb */
+.adInput {
+    flex: 1;
+    min-height: 120px;
+    padding: 11px 12px;
+    border: 0;
+    resize: none;
+    line-height: 1.55;
+    color: #1b1f2a;
+}
+
+.found {
+    min-height: 88px;
+    padding: 9px 12px;
+    border-top: 1px solid #d5dcec;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.chips li {
+    padding: 2px 9px;
+    border-radius: 3px;
+    background: #245edc;
+    color: #fff;
+}
+
+.search {
+    width: 100%;
+    min-height: 38px;
+    padding: 0 11px;
+    border: 1px solid #7f9db9;
+    font-size: 16px;
+    color: #1b1f2a;
+}
+
+.code {
+    flex: 1;
+    min-height: 138px;
+    padding: 12px;
+    overflow-x: auto;
+    font: 13px/1.6 "Lucida Console", Consolas, "DejaVu Sans Mono", monospace;
+}
+
+.figure {
+    width: 100%;
+    height: min(440px, 60vh);
+    object-fit: contain;
+}
+
+/* Below 16px, iOS zooms the page when a field is focused. */
+@media (max-width: 760px) {
+    .editorBack,
+    .editorInput,
+    .adInput {
+        font-size: 16px;
+    }
+
+    .button,
+    .primary {
+        min-height: 40px;
+    }
+
+    .figure {
+        height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .editorScanning::after,
+    .ticket,
+    .ticketDone {
+        animation: none;
+    }
+
+    .editorScanning::after {
+        display: none;
+    }
+}

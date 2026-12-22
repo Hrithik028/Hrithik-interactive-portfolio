@@ -111,6 +111,11 @@ export default function Window({
         minHeight: "300px",
       };
 
+  // Compare the numbers, not the objects: the desktop passes new objects on every clock
+  // tick, which used to snap a dragged window back to where it opened.
+  const { x: startX, y: startY } = initialPosition ?? {};
+  const { w: startW, h: startH } = initialSize ?? {};
+
   useEffect(() => {
     if (isMobile) {
       setPosition({ x: 0, y: 0 });
@@ -121,9 +126,12 @@ export default function Window({
       return;
     }
 
-    setPosition((prev) => initialPosition ?? prev);
-    setSize((prev) => initialSize ?? prev);
-  }, [isMobile, taskbarHeight, initialPosition, initialSize]);
+    if (startX !== undefined) {
+      setPosition({ x: startX, y: startY });
+      setRestorePosition({ x: startX, y: startY });
+    }
+    if (startW !== undefined) setSize({ w: startW, h: startH });
+  }, [isMobile, taskbarHeight, startX, startY, startW, startH]);
 
   // Early return after hooks
   if (isMinimized) return null;

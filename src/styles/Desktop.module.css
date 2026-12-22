@@ -348,6 +348,11 @@
     font-family: Tahoma, Arial, sans-serif;
 }
 
+/* Closed, it sits on the desktop behind any open window instead of covering content. */
+.assistantClosed {
+    z-index: 30;
+}
+
 .assistantToggle {
     width: 52px;
     height: 52px;
